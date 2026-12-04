@@ -1,0 +1,193 @@
+/* ============================================================
+   ToyWorld — estilos propios sobre Bootstrap 5
+   (Bootstrap aporta la grilla y los componentes responsivos;
+   aquí sólo se define la identidad visual de la marca)
+   ============================================================ */
+
+:root {
+  --tw-brand: #ed1a7c;
+  --tw-brand-dark: #c8125f;
+  --tw-brand-soft: #fde6f0;
+  --tw-bg: #f6f7fb;
+  --tw-text: #212529;
+  --bs-font-sans-serif: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-link-color: var(--tw-brand);
+  --bs-link-color-rgb: 237, 26, 124;
+  --bs-link-hover-color: var(--tw-brand-dark);
+  --bs-link-hover-color-rgb: 200, 18, 95;
+}
+
+body {
+  background: var(--tw-bg);
+  color: var(--tw-text);
+}
+
+.text-brand { color: var(--tw-brand) !important; }
+.bg-brand { background-color: var(--tw-brand) !important; }
+.text-white-75 { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- Botones de marca ---------- */
+.btn-toyworld {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--tw-brand);
+  --bs-btn-border-color: var(--tw-brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--tw-brand-dark);
+  --bs-btn-hover-border-color: var(--tw-brand-dark);
+  --bs-btn-active-bg: var(--tw-brand-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-disabled-bg: #d9d9d9;
+  --bs-btn-disabled-border-color: #d9d9d9;
+  --bs-btn-disabled-color: #6c757d;
+  font-weight: 600;
+  border-radius: 2rem;
+}
+
+.btn-outline-brand {
+  --bs-btn-color: var(--tw-brand);
+  --bs-btn-border-color: var(--tw-brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--tw-brand);
+  --bs-btn-hover-border-color: var(--tw-brand);
+  --bs-btn-active-bg: var(--tw-brand-dark);
+  --bs-btn-active-color: #fff;
+  border-radius: 2rem;
+}
+
+.btn-carrito {
+  background: #198754;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 2rem;
+  white-space: nowrap;
+}
+.btn-carrito:hover { background: #157347; color: #fff; }
+
+/* ---------- Header ---------- */
+.navbar-toyworld {
+  background: #fff;
+  border-bottom: 2px solid var(--tw-brand);
+  box-shadow: 0 4px 15px rgba(237, 26, 124, 0.08);
+}
+.brand-title { color: var(--tw-brand) !important; font-weight: 700; font-size: 1.35rem; }
+.navbar-toyworld .nav-link { color: #495057; font-weight: 500; }
+.navbar-toyworld .nav-link.active,
+.navbar-toyworld .nav-link:hover { color: var(--tw-brand); }
+.navbar-toyworld .btn-link.nav-link { text-decoration: none; border: 0; }
+.navbar-toyworld .dropdown-menu { border-radius: 0.75rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
+@media (max-width: 991.98px) {
+  .navbar-toyworld .navbar-collapse { padding-bottom: 0.75rem; }
+  .navbar-toyworld .dropdown-menu { position: static; box-shadow: none; }
+}
+
+/* ---------- Tarjetas ---------- */
+.card-toy {
+  border: 0;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+a.card-toy:hover,
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(237, 26, 124, 0.15);
+}
+
+.product-card { position: relative; overflow: hidden; }
+.product-card__img { display: block; background: #f1f3f5; }
+.product-card__img img { object-fit: cover; }
+.product-card__oferta { position: absolute; top: 0.75rem; left: 0.75rem; }
+
+.categoria-tile { overflow: hidden; }
+.categoria-tile img { object-fit: cover; }
+.categoria-tile.seleccionada { outline: 3px solid var(--tw-brand); }
+
+.thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 0.5rem; background: #f1f3f5; }
+
+/* ---------- Carrusel del Home ---------- */
+.hero-slide {
+  min-height: 320px;
+  padding: 2.5rem 3.5rem;
+  color: #fff;
+}
+.hero-slide--rosa { background: linear-gradient(120deg, #ed1a7c, #ff7eb3); }
+.hero-slide--morado { background: linear-gradient(120deg, #6f42c1, #b07cf7); }
+.hero-slide--turquesa { background: linear-gradient(120deg, #0f9b8e, #4fd1c5); }
+.hero-img {
+  max-height: 230px;
+  max-width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+}
+.hero-control {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  border: 0; background: rgba(255, 255, 255, 0.25); color: #fff;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+}
+.hero-control:hover { background: rgba(255, 255, 255, 0.45); }
+.hero-control--prev { left: 0.75rem; }
+.hero-control--next { right: 0.75rem; }
+.hero-indicadores { position: absolute; bottom: 0.9rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.4rem; }
+.hero-indicadores button { width: 28px; height: 5px; border: 0; border-radius: 3px; background: rgba(255, 255, 255, 0.5); }
+.hero-indicadores button.activo { background: #fff; }
+@media (max-width: 767.98px) {
+  .hero-slide { padding: 1.5rem 1.5rem 2.5rem; text-align: center; }
+  .hero-img { max-height: 160px; }
+  .hero-control { display: none; }
+}
+
+.banner-ofertas { background: linear-gradient(120deg, #ff6b00, #ed1a7c); }
+
+/* ---------- Formularios ---------- */
+.auth-container { padding-top: 1rem; }
+.auth-card { max-width: 440px; }
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+  border-color: #f58bbb;
+  box-shadow: 0 0 0 0.2rem rgba(237, 26, 124, 0.2);
+}
+.form-check-input:checked { background-color: var(--tw-brand); border-color: var(--tw-brand); }
+.demo-switch { background: #f8f9fa; border-radius: 0.5rem; padding: 0.5rem 0.75rem 0.5rem 2.75rem; }
+
+.blog-img { min-height: 200px; max-height: 260px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: #fff; border-top: 1px solid #e9ecef; }
+.site-footer a { text-decoration: none; }
+
+/* ---------- Panel administrador ---------- */
+.admin-shell { min-height: 100vh; background: #f4f6f9; }
+.admin-topbar { position: sticky; top: 0; z-index: 1030; height: 52px; background: #212529; }
+.admin-sidebar {
+  position: fixed; top: 52px; bottom: 0; left: 0; width: 230px;
+  background: #fff; border-right: 1px solid #e9ecef; overflow-y: auto; z-index: 1020;
+  transition: transform 0.25s ease;
+}
+.admin-sidebar .nav-link { color: #343a40; border-radius: 0.5rem; }
+.admin-sidebar .nav-link.active { background: #0d6efd; color: #fff; }
+.admin-main { margin-left: 230px; }
+.admin-backdrop { position: fixed; inset: 52px 0 0 0; background: rgba(0, 0, 0, 0.35); z-index: 1010; }
+@media (max-width: 991.98px) {
+  .admin-sidebar { transform: translateX(-100%); }
+  .admin-sidebar.abierto { transform: translateX(0); box-shadow: 0 0 30px rgba(0, 0, 0, 0.2); }
+  .admin-main { margin-left: 0; }
+}
+.stat-card { border-radius: 1rem; }
+.acceso-admin:hover { transform: translateY(-3px); }
+
+/* ---------- Notificaciones ---------- */
+.toast-container { z-index: 1090; }
+
+/* ---------- Impresión de boleta ---------- */
+@media print {
+  .navbar-toyworld, .site-footer, .no-print, .admin-sidebar, .admin-topbar, .toast-container { display: none !important; }
+  .admin-main { margin-left: 0; }
+  body { background: #fff; }
+}
+
+.buscador-header { width: min(420px, 40vw); }
+.navbar-toyworld .navbar { gap: 0.25rem; }
+@media (min-width: 992px) {
+  .navbar-toyworld .navbar-collapse { justify-content: center; }
+}
